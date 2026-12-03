@@ -2,11 +2,18 @@
 #include <raylib.h>
 #include <imgui.h>
 #include <rlimgui.h>
+#include <gameMain.h>
 
 int main()
 {
+#if PRODUCTION_BUILD == 1
+	SetTraceLogLevel(LOG_NONE);
+#endif
+
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
 	InitWindow(800, 450, "window name");
+	SetExitKey(KEY_NULL);
+	SetTargetFPS(240);
 
 #pragma region imgui
 
@@ -19,6 +26,11 @@ int main()
 	io.FontGlobalScale = 1.5;
 
 #pragma endregion
+
+	if (!initGame())
+	{
+		return 0;
+	}
 
 	while (!WindowShouldClose())
 	{
@@ -37,39 +49,10 @@ int main()
 
 	#pragma endregion
 
-		DrawText("Congrats! You created your first window!", 190, 200, 20, LIME);
-		
-	#pragma region imgui windows
-
-		ImGui::Begin("test");
-
-		ImGui::Text("hello");
-		if (ImGui::Button("button"))
+		if (!updateGame())
 		{
-			std::cout << "Text\n";
+			CloseWindow();
 		}
-		ImGui::SameLine();
-		ImGui::PushID(2);
-		if (ImGui::Button("button"))
-		{
-			std::cout << "Second Button\n";
-		}
-		ImGui::PopID();
-		ImGui::End();
-
-		ImGui::Begin("second window");
-
-		ImGui::Text("hello");
-		ImGui::Separator();
-		ImGui::NewLine();
-		static float a = 0;
-		ImGui::SliderFloat("slider", &a, 0, 1);
-
-		ImGui::End();
-
-		ImGui::ShowDemoWindow();
-
-	#pragma endregion
 
 	#pragma region imgui
 
@@ -79,13 +62,16 @@ int main()
 
 		EndDrawing();
 	}
+
+	CloseWindow();
+
+	closeGame();
+
 #pragma region imgui
 
 	rlImGuiShutdown();
 
 #pragma endregion
-
-	CloseWindow();
 
 	return 0;
 }
