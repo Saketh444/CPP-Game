@@ -3,4 +3,6 @@
 void AssetManager::loadAll()
 {
 	dirtTexture = LoadTexture(RESOURCES_PATH "dirt.png");
+
+	textures = LoadTexture(RESOURCES_PATH "textures.png");
 }
