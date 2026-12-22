@@ -6,6 +6,7 @@ struct AssetManager
 {
 	Texture dirtTexture = {};
 	Texture textures = {};
+	Texture frame = {};
 
 	void loadAll();
 };
